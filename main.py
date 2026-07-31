@@ -60,16 +60,13 @@ while True:
 
         confidence = float(box.conf[0])
 
-        # Ignore everything except person
         if class_id != PERSON_CLASS_ID:
             continue
 
-        # Ignore low confidence detections
         if confidence < CONFIDENCE:
             continue
         person_found = True
 
-        # Get bounding box coordinates
         x1, y1, x2, y2 = map(int, box.xyxy[0])
 
         # Draw rectangle
@@ -81,7 +78,6 @@ while True:
             2
         )
 
-        # Draw confidence
         text = f"Person {confidence:.2f}"
 
         cv2.putText(
